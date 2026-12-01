@@ -24,6 +24,8 @@ class Alpgen(CMakePackage, MakefilePackage):
 
     build_system("makefile", "cmake", default="makefile")
 
+    depends_on("fortran", type="build")
+
     variant(
         "recipe",
         values=(
