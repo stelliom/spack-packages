@@ -78,6 +78,8 @@ register_toolchains("@spack_python_toolchains//:all")
             "--compilation_mode=opt",
             "--cxxopt=-std=c++17",
             "--host_cxxopt=-std=c++17",
+            # ld from binutils 2.47 segfaults on --start-lib
+            "--nostart_end_lib",
             "//python:array_record_module",
         )
 
